@@ -1,0 +1,100 @@
+/*
+  VOICE   terna, editorial, calma — uma revista de beleza, não uma loja.
+  IDEA    o catálogo se folheia como revista: uma página por vez, com fólio e sumário.
+  PICTURE as fotos reais dos olhares, grandes, com molduras em arco e campos de blush.
+  COLOUR  off-white de fundo, blush e nude em faixas, marrom profundo no texto, rosé queimado como acento, champagne nos filetes.
+  TYPE    Cormorant Garamond nos títulos, Manrope no texto, Pinyon Script só na assinatura "Lash".
+*/
+@import 'tailwindcss';
+
+@theme {
+  --color-blush: #f4dce2;
+  --color-nude: #eadbd0;
+  --color-champagne: #d6b995;
+  --color-offwhite: #fffdfb;
+  --color-cacau: #49352f;
+  --color-rose: #b9828e;
+  --color-rose-escuro: #9a6672;
+
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', 'Montserrat', system-ui, sans-serif;
+  --font-script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+}
+
+:root {
+  color-scheme: light;
+}
+* {
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  background: var(--color-offwhite);
+  color: var(--color-cacau);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-blush);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Virar a página */
+@keyframes virar-proxima {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes virar-anterior {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+.pagina-next { animation: virar-proxima 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.pagina-prev { animation: virar-anterior 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+
+/* Abertura da capa: a foto se revela de baixo para cima dentro do arco */
+@keyframes revelar {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.capa-foto { animation: revelar 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both; }
+.capa-texto { animation: surgir 0.8s ease 0.8s both; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade 0.25s ease both; }
+
+.arco { border-radius: 999px 999px 0 0; }
+.filete {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-next,
+  .pagina-prev,
+  .capa-foto,
+  .capa-texto,
+  .fade-in {
+    animation: none !important;
+  }
+}
