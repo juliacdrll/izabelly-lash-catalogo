@@ -16,17 +16,9 @@ function Miolo({ children, className = '' }: { children: ReactNode; className?: 
 /* ───────── 01 · Capa ───────── */
 export function Capa({ irPara }: PropsPagina) {
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-5 pt-[max(56px,env(safe-area-inset-top))] pb-28 text-center">
-      <div className="absolute inset-x-0 bottom-0 h-[44%] bg-blush" aria-hidden />
-      <Assinatura className="relative mb-[clamp(28px,5svh,48px)]" />
-      <div
-        className="relative rounded-t-full border border-champagne p-2.5"
-        style={{ width: 'max(210px, min(74vw, 380px, calc((100svh - 470px) * 0.75)))' }}
-      >
-        <div className="capa-foto arco aspect-[3/4] overflow-hidden bg-nude">
-          <img src={FOTOS.capa} alt="Olhar com extensão de cílios feita por Izabelly" className="h-full w-full object-cover" />
-        </div>
-      </div>
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pt-[max(56px,env(safe-area-inset-top))] pb-28 text-center">
+      <div className="absolute inset-x-0 bottom-0 h-[40%] bg-blush" aria-hidden />
+      <Assinatura className="relative mb-[clamp(20px,4svh,40px)]" />
       <div className="capa-texto relative mt-[clamp(20px,3.5svh,32px)] flex flex-col items-center gap-3">
         <h1 className="font-serif text-[clamp(34px,9vw,52px)] leading-[1.02] font-medium">Catálogo de procedimentos</h1>
         <p className="font-serif text-[clamp(20px,5vw,24px)] text-cacau/85 italic">Realce sua beleza, valorize sua essência.</p>
