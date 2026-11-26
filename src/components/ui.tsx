@@ -108,10 +108,12 @@ export function Precos({ aplicacao, manutencao }: { aplicacao: number; manutenca
 }
 
 /** Moldura única de todas as fotos de cílios: arco com filete champagne, sempre 3:4. */
-export function MolduraFoto({ item, galeria, posicao }: { item: ItemGaleria; galeria: ItemGaleria[]; posicao?: string }) {
+export function MolduraFoto({ item, galeria, posicao = '50% 30%' }: { item: ItemGaleria; galeria: ItemGaleria[]; posicao?: string }) {
   return (
-    <div className="w-[82%] max-w-[360px] rounded-t-full border border-champagne p-2.5">
-      <FotoAmpliavel item={item} galeria={galeria} className="arco aspect-[3/4] w-full" posicao={posicao} />
+    <div className="w-full max-w-[340px] rounded-[26px] border border-champagne p-2">
+      <div className="rounded-[18px] border border-champagne/60 p-1.5">
+        <FotoAmpliavel item={item} galeria={galeria} className="aspect-[3/4] w-full rounded-[12px]" posicao={posicao} />
+      </div>
     </div>
   )
 }
