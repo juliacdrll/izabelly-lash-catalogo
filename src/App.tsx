@@ -11,7 +11,6 @@ type Pagina = { id: string; titulo: string; fundo: string; Comp: ComponentType<P
 const PAGINAS: Pagina[] = [
   { id: 'capa', titulo: 'Capa', fundo: 'bg-offwhite', Comp: P.Capa },
   { id: 'sobre', titulo: 'Sobre a profissional', fundo: 'bg-offwhite', Comp: P.Sobre },
-  { id: 'sobrancelhas', titulo: 'Design de sobrancelhas', fundo: 'bg-offwhite', Comp: P.Sobrancelhas },
   { id: 'cilios', titulo: 'Cílios: Mega Fox e Fox', fundo: 'bg-offwhite', Comp: P.Cilios1 },
   { id: 'cilios-2', titulo: 'Cílios: Mega 5D Capping e 3D Marrom', fundo: 'bg-blush', Comp: P.Cilios2 },
   { id: 'cilios-3', titulo: 'Cílios: Egípcio 5D e Shine 6D', fundo: 'bg-offwhite', Comp: P.Cilios3 },

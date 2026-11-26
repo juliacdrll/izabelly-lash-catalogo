@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { CERTIFICADOS, CILIOS, CONTATO, FOTOS, REGRAS, SOBRANCELHAS } from '../data/catalogo'
+import { CERTIFICADOS, CILIOS, CONTATO, FOTOS, REGRAS } from '../data/catalogo'
 import { Assinatura, BotaoAgendar, Folio, FotoAmpliavel, ProcedimentoCilios, Titulo } from '../components/ui'
 import { Icone } from '../components/Icone'
 import type { ItemGaleria } from '../components/Lightbox'
-import { formatarPreco, linkWhatsApp, MAPS, mensagemGeral } from '../lib/links'
+import { linkWhatsApp, MAPS, mensagemGeral } from '../lib/links'
 
 export type PropsPagina = { numero: number; irPara: (id: string) => void }
 
@@ -57,8 +57,8 @@ export function Sobre({ numero }: PropsPagina) {
             Acredito que um olhar bem cuidado muda a forma como a gente se vê no espelho. E é por isso que eu amo o que faço.
           </p>
           <p className="max-w-[52ch] text-[16px] leading-relaxed text-cacau/85">
-            Sou Lash Designer e Designer de Sobrancelhas, e cada atendimento começa olhando para você: o formato dos seus olhos, o
-            desenho natural das suas sobrancelhas e o resultado que combina com o seu jeito e a sua rotina.
+            Sou Lash Designer, e cada atendimento começa olhando para você: o formato dos seus olhos e o resultado que combina com o
+            seu jeito e a sua rotina.
           </p>
           <p className="max-w-[52ch] text-[16px] leading-relaxed text-cacau/85">
             Trabalho com calma, carinho e atenção a cada fio, porque é no detalhe que um procedimento vira experiência. Meu desejo é
@@ -67,32 +67,6 @@ export function Sobre({ numero }: PropsPagina) {
           <p className="font-serif text-[22px] text-rose-escuro italic">Vai ser um prazer cuidar do seu olhar.</p>
           <Assinatura tamanho="p" className="mt-1 self-start" />
         </div>
-      </div>
-    </Miolo>
-  )
-}
-
-/* ───────── 03 · Sobrancelhas ───────── */
-export function Sobrancelhas({ numero }: PropsPagina) {
-  return (
-    <Miolo>
-      <Folio numero={numero} secao="Design de sobrancelhas" />
-      <Titulo className="mt-6 max-w-[14ch]">Design de sobrancelhas</Titulo>
-      <p className="mt-4 max-w-[48ch] text-cacau/85">O desenho certo emoldura o olhar. Dois procedimentos, pensados para o seu rosto.</p>
-      <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-10">
-        {SOBRANCELHAS.map((s) => (
-          <article key={s.id} id={s.id} className="flex flex-col items-center gap-6 text-center">
-            <div className="w-full max-w-[400px] rounded-t-full border border-champagne p-2.5">
-              <div className="arco flex flex-col items-center justify-end gap-4 bg-blush px-6 pt-24 pb-9">
-                <h3 className="font-serif text-[clamp(38px,9.5vw,50px)] leading-[0.98] font-medium">{s.nome}</h3>
-                <span className="h-px w-12 bg-rose/60" aria-hidden />
-                <p className="font-serif text-[34px] leading-none font-medium whitespace-nowrap text-rose-escuro">{formatarPreco(s.preco)}</p>
-              </div>
-            </div>
-            <p className="max-w-[38ch] text-[16px] leading-relaxed text-cacau/85">{s.descricao}</p>
-            <BotaoAgendar servico={s.nome} />
-          </article>
-        ))}
       </div>
     </Miolo>
   )
